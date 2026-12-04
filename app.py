@@ -2,6 +2,7 @@
 
 from recipe_utils import (
     filter_by_category,
+    get_random_recipe,
     load_config,
     load_recipes,
     scale_recipe,
@@ -94,7 +95,8 @@ def main():
         print("4. Filter recipes by category")
         print("5. View recipe details")
         print("6. Scale recipe servings")
-        print("7. Exit")
+        print("7. Pick a random recipe")
+        print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -114,10 +116,16 @@ def main():
         elif choice == "6":
             scale_selected_recipe(recipes)
         elif choice == "7":
+            recipe = get_random_recipe(recipes)
+            if recipe is None:
+                print("\nNo recipes available.")
+            else:
+                display_recipe(recipe)
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-7.")
+            print("Invalid option. Please choose 1-8.")
 
 
 if __name__ == "__main__":

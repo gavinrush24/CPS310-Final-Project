@@ -1,6 +1,7 @@
 """Utility functions for the Recipe & Meal Planner."""
 
 import json
+import random
 
 
 def load_config(filename):
@@ -55,3 +56,10 @@ def scale_recipe(recipe, new_servings):
         for ingredient in recipe["ingredients"]
     ]
     return {**recipe, "servings": new_servings, "ingredients": scaled_ingredients}
+
+
+def get_random_recipe(recipes):
+    """Return a randomly selected recipe, or None if the list is empty."""
+    if not recipes:
+        return None
+    return random.choice(recipes)
