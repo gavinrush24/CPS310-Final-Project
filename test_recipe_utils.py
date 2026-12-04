@@ -151,6 +151,13 @@ def test_scale_recipe_does_not_change_original(alfredo):
     ]
 
 
+@pytest.mark.parametrize("servings", [0, -2], ids=["zero", "negative"])
+def test_scale_recipe_invalid_original_servings_raises(servings):
+    recipe = {"name": "Broken", "servings": servings, "ingredients": [{"name": "salt", "quantity": 1, "unit": "tsp"}]}
+    with pytest.raises(ValueError):
+        scale_recipe(recipe, 4)
+
+
 def test_get_random_recipe_returns_recipe_from_list(recipes):
     assert get_random_recipe(recipes) in recipes
 

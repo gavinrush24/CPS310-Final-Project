@@ -45,7 +45,10 @@ def scale_recipe(recipe, new_servings):
     """Return a copy of the recipe with ingredient quantities scaled to new_servings.
 
     Quantities are rounded to 2 decimal places. The original recipe is not changed.
+    Raises ValueError if the recipe's servings value is not greater than 0.
     """
+    if recipe["servings"] <= 0:
+        raise ValueError(f"{recipe['name']} has invalid servings: {recipe['servings']}")
     scale_factor = new_servings / recipe["servings"]
     scaled_ingredients = [
         {**ingredient, "quantity": round(ingredient["quantity"] * scale_factor, 2)}

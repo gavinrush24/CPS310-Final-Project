@@ -62,10 +62,22 @@ def choose_recipe(recipes):
         display_recipe(recipe)
 
 
+def prompt_search_term(prompt):
+    """Ask for a search term. Return it, or an empty string after a message if nothing was entered."""
+    term = input(prompt).strip()
+    if not term:
+        print("Please enter a search term.")
+    return term
+
+
 def scale_selected_recipe(recipes):
     """Prompt the user to pick a recipe and a new serving size, then show the scaled recipe."""
     recipe = select_recipe(recipes)
     if recipe is None:
+        return
+
+    if recipe["servings"] <= 0:
+        print("This recipe can't be scaled because its servings value in the recipe file is invalid.")
         return
 
     try:
@@ -105,14 +117,17 @@ def main():
         if choice == "1":
             list_recipes(recipes)
         elif choice == "2":
-            term = input("Enter recipe name: ").strip()
-            list_recipes(search_by_name(recipes, term))
+            term = prompt_search_term("Enter recipe name: ")
+            if term:
+                list_recipes(search_by_name(recipes, term))
         elif choice == "3":
-            term = input("Enter ingredient name: ").strip()
-            list_recipes(search_by_ingredient(recipes, term))
+            term = prompt_search_term("Enter ingredient name: ")
+            if term:
+                list_recipes(search_by_ingredient(recipes, term))
         elif choice == "4":
-            category = input("Enter category: ").strip()
-            list_recipes(filter_by_category(recipes, category))
+            category = prompt_search_term("Enter category: ")
+            if category:
+                list_recipes(filter_by_category(recipes, category))
         elif choice == "5":
             choose_recipe(recipes)
         elif choice == "6":
@@ -131,4 +146,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        # Ctrl+C, or input ran out (e.g. Docker run without -it)
+        print("\nGoodbye!")
