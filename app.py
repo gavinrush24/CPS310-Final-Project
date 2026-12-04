@@ -69,7 +69,9 @@ def scale_selected_recipe(recipes):
         return
 
     try:
-        new_servings = int(input(f"Enter new number of servings (currently {recipe['servings']}): "))
+        new_servings = int(
+            input(f"Enter new number of servings (currently {recipe['servings']}): ")
+        )
     except ValueError:
         print("Invalid servings. Please enter a whole number.")
         return

@@ -4,7 +4,6 @@ import json
 
 import pytest
 
-import recipe_utils
 from recipe_utils import (
     filter_by_category,
     get_random_recipe,
@@ -63,7 +62,9 @@ def test_search_by_name(recipes, term, expected):
     assert search_by_name(recipes, term) == expected
 
 
-@pytest.mark.parametrize("category", ["Dinner", "dinner"], ids=["exact", "case_insensitive"])
+@pytest.mark.parametrize(
+    "category", ["Dinner", "dinner"], ids=["exact", "case_insensitive"]
+)
 def test_filter_by_category(recipes, category):
     assert filter_by_category(recipes, category) == [CHICKEN, PASTA]
 
@@ -114,18 +115,28 @@ def alfredo():
 )
 def test_scale_recipe_quantities(alfredo, new_servings, expected_quantities):
     scaled = scale_recipe(alfredo, new_servings)
-    assert [ingredient["quantity"] for ingredient in scaled["ingredients"]] == expected_quantities
+    assert [
+        ingredient["quantity"] for ingredient in scaled["ingredients"]
+    ] == expected_quantities
 
 
 def test_scale_recipe_updates_servings_and_keeps_other_fields(alfredo):
     scaled = scale_recipe(alfredo, 2)
     assert scaled["servings"] == 2
     assert scaled["name"] == "Chicken Alfredo"
-    assert [ingredient["unit"] for ingredient in scaled["ingredients"]] == ["lb", "oz", "cups"]
+    assert [ingredient["unit"] for ingredient in scaled["ingredients"]] == [
+        "lb",
+        "oz",
+        "cups",
+    ]
 
 
 def test_scale_recipe_rounds_to_two_decimals():
-    recipe = {"name": "Rice", "servings": 3, "ingredients": [{"name": "rice", "quantity": 1, "unit": "cup"}]}
+    recipe = {
+        "name": "Rice",
+        "servings": 3,
+        "ingredients": [{"name": "rice", "quantity": 1, "unit": "cup"}],
+    }
     scaled = scale_recipe(recipe, 2)
     assert scaled["ingredients"][0]["quantity"] == 0.67
 
@@ -133,7 +144,11 @@ def test_scale_recipe_rounds_to_two_decimals():
 def test_scale_recipe_does_not_change_original(alfredo):
     scale_recipe(alfredo, 8)
     assert alfredo["servings"] == 4
-    assert [ingredient["quantity"] for ingredient in alfredo["ingredients"]] == [1.5, 12, 2]
+    assert [ingredient["quantity"] for ingredient in alfredo["ingredients"]] == [
+        1.5,
+        12,
+        2,
+    ]
 
 
 def test_get_random_recipe_returns_recipe_from_list(recipes):
@@ -142,7 +157,6 @@ def test_get_random_recipe_returns_recipe_from_list(recipes):
 
 def test_get_random_recipe_empty_list_returns_none():
     assert get_random_recipe([]) is None
-
 
 
 def test_load_config_reads_json(tmp_path):

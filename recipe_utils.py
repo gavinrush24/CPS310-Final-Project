@@ -19,11 +19,8 @@ def load_recipes(filename):
 def search_by_name(recipes, search_term):
     """Return recipes whose names contain the search term."""
     search_term = search_term.lower()
-    return [
-        recipe
-        for recipe in recipes
-        if search_term in recipe["name"].lower()
-    ]
+    return [recipe for recipe in recipes if search_term in recipe["name"].lower()]
+
 
 def search_by_ingredient(recipes, search_term):
     """Return recipes whose ingredients contain the search term."""
@@ -31,18 +28,17 @@ def search_by_ingredient(recipes, search_term):
     return [
         recipe
         for recipe in recipes
-            if any(search_term in ingredient["name"].lower()
-                for ingredient in recipe["ingredients"])
+        if any(
+            search_term in ingredient["name"].lower()
+            for ingredient in recipe["ingredients"]
+        )
     ]
+
 
 def filter_by_category(recipes, category):
     """Return recipes that match the requested category."""
     category = category.lower()
-    return [
-        recipe
-        for recipe in recipes
-        if recipe["category"].lower() == category
-    ]
+    return [recipe for recipe in recipes if recipe["category"].lower() == category]
 
 
 def scale_recipe(recipe, new_servings):
