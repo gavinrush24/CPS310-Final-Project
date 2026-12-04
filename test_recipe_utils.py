@@ -4,8 +4,10 @@ import json
 
 import pytest
 
+import recipe_utils
 from recipe_utils import (
     filter_by_category,
+    get_random_recipe,
     load_config,
     load_recipes,
     scale_recipe,
@@ -132,6 +134,15 @@ def test_scale_recipe_does_not_change_original(alfredo):
     scale_recipe(alfredo, 8)
     assert alfredo["servings"] == 4
     assert [ingredient["quantity"] for ingredient in alfredo["ingredients"]] == [1.5, 12, 2]
+
+
+def test_get_random_recipe_returns_recipe_from_list(recipes):
+    assert get_random_recipe(recipes) in recipes
+
+
+def test_get_random_recipe_empty_list_returns_none():
+    assert get_random_recipe([]) is None
+
 
 
 def test_load_config_reads_json(tmp_path):
